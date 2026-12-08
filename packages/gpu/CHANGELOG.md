@@ -1,5 +1,12 @@
 # @ascii-fx/gpu
 
+## 0.11.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @ascii-fx/core@0.11.1
+
 ## 0.11.0
 
 ### Minor Changes
