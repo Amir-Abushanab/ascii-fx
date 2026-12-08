@@ -1,5 +1,13 @@
 # @ascii-fx/vite
 
+## 0.11.1
+
+### Patch Changes
+
+- Updated dependencies [[`44448b5`](https://github.com/Amir-Abushanab/ascii-fx/commit/44448b59eb29857c19b18ec33446ce6223d68fab)]:
+  - @ascii-fx/compiler@0.11.1
+  - @ascii-fx/core@0.11.1
+
 ## 0.11.0
 
 ### Patch Changes
