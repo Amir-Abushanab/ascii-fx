@@ -74,7 +74,7 @@ export function useAsciiEffect(options: UseAsciiEffectOptions): AsciiPass | null
     return () => {
       live = false
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps, react/exhaustive-effect-dependencies
   }, [profileSourceKey(profileSource)])
 
   useEffect(() => {
@@ -107,7 +107,7 @@ export function useAsciiEffect(options: UseAsciiEffectOptions): AsciiPass | null
       created.dispose()
       setPass(null)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps, react/exhaustive-effect-dependencies
   }, [gl, profile])
 
   const matchKey = JSON.stringify([
@@ -133,12 +133,16 @@ export function useAsciiEffect(options: UseAsciiEffectOptions): AsciiPass | null
   useEffect(() => {
     // `null` is how the pass is told to drop a palette or the post effects; `undefined`
     // would leave whatever it had.
+    // The options are read through `matchKey`, so an equal new object pushes nothing.
+    // eslint-disable-next-line react/exhaustive-effect-dependencies
     pass?.set({ ...match, fit, clearColor, palette: palette ?? null, post: post ?? null })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pass, matchKey])
 
   const interactionKey = JSON.stringify(interaction ?? null)
   useEffect(() => {
+    // `interaction` is read through `interactionKey`, so an equal new object pushes nothing.
+    // eslint-disable-next-line react/exhaustive-effect-dependencies
     pass?.setInteraction(normalizeInteraction(interaction))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pass, interactionKey])

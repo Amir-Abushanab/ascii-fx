@@ -49,7 +49,7 @@
   },
   "devDependencies": {
     "@react-three/fiber": "^9.8.2",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/three": "0.187.0",
     "@webgpu/types": "^0.1.74",
     "react": "^19.3.1",

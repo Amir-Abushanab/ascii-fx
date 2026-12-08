@@ -56,6 +56,8 @@ function useAsciiProfileState(source?: ProfileSource | null): {
     // `loadProfile` decodes bytes it was handed synchronously — and a throw from an effect
     // body unmounts the tree instead of reaching the catch below.
     const pending = Promise.resolve().then(() =>
+      // `source` is read through `key`: a new object describing the same profile must not reload it.
+      // eslint-disable-next-line react/exhaustive-effect-dependencies
       source == null ? createAsciiProfile() : loadProfile(source),
     )
     pending
@@ -161,8 +163,13 @@ export function useAscii(
     respectReducedMotion = true,
     ...runtime
   } = options
+  // The latest options, for the effects below that read them without re-running on every
+  // new options object. Written in an effect, not during render; effects run in declaration
+  // order, so this one has landed before any later effect in the same commit reads it.
   const runtimeRef = useRef(runtime)
-  runtimeRef.current = runtime
+  useEffect(() => {
+    runtimeRef.current = runtime
+  })
 
   // The renderer rebuilds on a fresh device by itself; this is the case where it
   // could not. Recovering from that means starting over on a new canvas element,
@@ -215,6 +222,8 @@ export function useAscii(
           backend,
           workers,
           compositor,
+          // A useCallback with no deps: the same function for the component's life.
+          // eslint-disable-next-line react/exhaustive-effect-dependencies
           onDeviceLost: handleDeviceLost,
           ...runtimeRef.current,
         })
@@ -256,6 +265,9 @@ export function useAscii(
       // setOptions marks the frame stale and leaves the repaint to whatever is rendering.
       // A still has nothing rendering, so it is painted here; not before it has a source.
       if (renderer.grid()) renderer.render()
+      // The renderer is the external system here, and whether it took the options is only
+      // known once they are pushed: the state reports its answer, it is not derivable.
+      // eslint-disable-next-line react/set-state-in-effect
       setOptionError(null)
     } catch (err) {
       console.error('[ascii-fx] options rejected:', err)
@@ -263,15 +275,20 @@ export function useAscii(
     }
     // `runtimeKey` is the trigger, not a value the body reads: it is what turns a new
     // options object into one push when the options actually differ.
+    // eslint-disable-next-line react/exhaustive-effect-dependencies
   }, [renderer, runtimeKey])
 
   const interactionKey = JSON.stringify(interaction ?? null)
   useEffect(() => {
     if (!renderer) return
     try {
+      // `interaction` is read through `interactionKey`, so an equal new object pushes nothing.
+      // eslint-disable-next-line react/exhaustive-effect-dependencies
       renderer.setInteraction(respectReducedMotion && reducedMotion ? null : (interaction ?? null))
     } catch (err) {
       console.error('[ascii-fx] interaction rejected:', err)
+      // As above: the renderer's refusal, reported once it has answered.
+      // eslint-disable-next-line react/set-state-in-effect
       setOptionError(asError(err))
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
