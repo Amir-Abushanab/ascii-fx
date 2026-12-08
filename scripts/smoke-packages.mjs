@@ -33,9 +33,9 @@ const PACKAGES = ['core', 'gpu', 'compiler', 'three', 'react', 'react-three', 'v
 const PEERS = {
   react: '19.3.1',
   'react-dom': '19.3.1',
-  three: '0.186.1',
+  three: '0.187.0',
   '@react-three/fiber': '9.8.2',
-  vite: '8.3.5',
+  vite: '8.4.0',
 }
 
 // pnpm exports its own settings to child processes as npm_config_* environment

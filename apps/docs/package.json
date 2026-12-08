@@ -13,13 +13,13 @@
     "@ascii-fx/core": "workspace:*",
     "@ascii-fx/gpu": "workspace:*",
     "katex": "^0.19.1",
-    "lucide": "^1.72.0",
+    "lucide": "^1.84.0",
     "shiki": "^4.6.0"
   },
   "devDependencies": {
     "@ascii-fx/compiler": "workspace:*",
     "@ascii-fx/vite": "workspace:*",
-    "astro": "^7.4.10",
+    "astro": "^7.4.13",
     "typescript": "^7.0.2"
   }
 }

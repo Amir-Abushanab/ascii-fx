@@ -826,13 +826,19 @@ const profile = subsetProfile(await loadProfile(profileRef), '01 ')`
         transition: color 0.15s;
       }
       .ps-link:hover { color: #d6d6de; }
+      /* The robot P, drawn for a dark page. It is cut at exactly the size it is
+         shown (12x20 beside this footer's 12.8px type), one file per pixel
+         density, so the browser never scales it and nothing blurs. The letter is
+         1.32em, standing on the baseline; the antenna takes the image taller, and
+         the negative margin lets it rise without growing the line box. */
       .ps-mark {
         display: inline-block;
-        height: 1.32em;
-        width: auto;
+        width: 12px;
+        height: 20px;
+        margin-top: calc(1.32em - 20px);
         margin-right: 0.05em;
         vertical-align: baseline;
-        /* The mark ships cream, which is brighter than this footer's text, so
+        /* The mark is white, which is brighter than this footer's text, so
            it is dimmed to sit level with the letters it stands in for. */
         opacity: 0.72;
         transition: opacity 0.15s;
@@ -1987,7 +1993,7 @@ mono: both colors fixed by the palette</code></pre>
       <a class="ps-link" href="https://principlestash.com" rel="noopener">
         {/* The mascot stands in for the capital P, which is how Principle Stash
             sets its own wordmark. */}
-        <img class="ps-mark" src={`${base}principle-stash.svg`} alt="P" width="13" height="18" />rinciple&nbsp;Stash
+        <img class="ps-mark" src={`${base}principle-stash-mark-dark@1x.png`} srcset={`${base}principle-stash-mark-dark@2x.png 2x, ${base}principle-stash-mark-dark@3x.png 3x`} alt="P" width="12" height="20" />rinciple&nbsp;Stash
       </a>
     </footer>
     <script>
